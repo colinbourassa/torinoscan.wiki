@@ -5,10 +5,10 @@
 | BABS0002 | n/a      | Bosch ABS              | 512TR |          |       |         | 55 09 81          |
 | n/a      | BABS0055 | Bosch ABS/ASR 5.3      | 360   | KWP-71   | 9600  |         | 55 10 07 01 98 85 |
 | n/a      | BABS0077 | Bosch ABS/ASR          | 575   | KWP-71   | 9600  |         | 55 10 07 01 19 85 |
-| BABS0028 | BABS0096 | Bosch ABS/ASR          | 550   | (same as BABS0142) | 9600  | 0x20 | 55 54 83 01 15 C2 |
-| BABS0039 | BABS0118 | Bosch ABS              | 456M  | (same as BABS0142) | 9600  | 0x20 | 55 54 83 01 15 C2 |
+| BABS0028 | BABS0096 | Bosch ABS/ASR          | 550   | KWP-71   | 9600  | 0x20    | 55 54 83 01 15 C2 |
+| BABS0039 | BABS0118 | Bosch ABS              | 456M  | KWP-71   | 9600  | 0x20    | 55 54 83 01 15 C2 |
 | n/a      | BABS0136 | Bosch ABS              | Enzo  |          | 9600  |         | 55 10 07 01 19 86 |
-| BABS0036 | BABS0142 | Bosch ABS              | F355  |          | 9600  |         | 55 10 07 01 15 02 |
+| BABS0036 | BABS0142 | Bosch ABS              | F355  | KWP-71   | 9600  |         | 55 10 07 01 15 02 |
 | n/a      | BALI0140 | Valeo clutch           | Enzo  | CAN      |       |         | 55 98 07 01 01 76 |
 | n/a      | BANT0062 | Bosch security         | 360   |          |       |         |                   |
 | n/a      | BANT0078 | Bosch security         | 575   |          |       |         |                   |
@@ -75,7 +75,7 @@
 | FCAM0027 | FCAM0115 | Ricardo-FFD gearbox    | 456   | (same as FCAM0111) | 9600 |    | 55 D3 83 01 15 C1 |
 | n/a      | MCAM0058 | Marelli gearbox        | 360   |          |      |         | 55 52 83 01 15 40<br/>55 86 7C 01 98 31<br/>55 13 07 02 01 F2 |
 | n/a      | MCAM0080 | Marelli gearbox        | 575   |          |      |         | 55 13 07 01 80 70<br/>55 13 07 01 83 73 |
-| n/a      | MCAM0134 | Marelli gearbox        | Enzo  |          |      |         | 55 13 07 01 80 70 |
+| n/a      | MCAM0134 | Marelli gearbox        | Enzo  | KWP2000  |      |         | 55 13 07 01 80 70 |
 | MCAM0037 | MCAM0151 | Marelli gearbox        | F355  | FIAT 1AF | 9600 |         | 55 52 83 01 15 40 |
 | n/a      | MCAM0158 | Marelli gearbox        | 360   |          |      |         | 55 52 83 01 15 40<br/>55 86 7C 01 98 31<br/>55 13 07 02 01 F2 |
 | n/a      | MCAM0168 | Marelli gearbox        | 360CS |          |      |         | 55 13 07 01 80 70 |
@@ -90,7 +90,7 @@
 | n/a      | TAIR0072 | TRW airbag             | 575   |          |      |         | 55 AB 86 01 01 08<br/>55 AB 86 02 01 89 |
 |          | TAIR0083 | Becker airbag          | F355<br/>456 | FIAT-9141 | 1200 | | 55 4C 83 04 13 3B<br/>55 4C 83 85 13 BC |
 | TAIR0012 | TAIR0089 | TRW airbag             | F355<br/>456<br/>550 | FIAT-9141 | 1200 | | 55 4C 83 04 13 3B (456/550 EUR)<br/>55 57 83 02 16 C7 (456M)<br/>55 4C 83 85 13 BC (F355)<br/>55 57 83 01 15 45 (456/550 USA) |
-| n/a      | TAIR0130 | TRW airbag             | Enzo  |          | 4800 |         | 55 AB 86 83 01 8A |
+| n/a      | TAIR0130 | TRW airbag             | Enzo  | FIAT-9141 | 4800 |        | 55 AB 86 83 01 8A |
 | n/a      | VNRI0139 | Valeo NRI              | Enzo  |          |      |         | 55 97 07 01 01 75 |
 
 ## Notes about specific ECUs/protocols
@@ -119,8 +119,8 @@ Note that any references to commands 0x11, 0x12, and 0x13 in this section are ac
 * No slow init. Bytes returned in the response to cmd 0x12 will be from uninitialized memory.
 * Cmd 0x13 includes (at position 07 in the message buffer) the number of bytes expected in the response from the ECU. The actual request to the ECU then follows at position 08. Example request: `81 00 00 00 81`, with 0x11 bytes expected in response.
 
-### TAIR0090 (TRW airbag)
-* The `.ecu` module re-does the slow init sequence every time it receives a cmd 0x13 from the PC.
+### TAIR0089 (TRW airbag)
+* The `.ecu` module re-does the slow init sequence every time it receives a cmd 0x13 from the PC. This is probably just the result of a very simple protocol implementation that does not actually maintain the block exchange to keep the connection alive; instead, the command received from the PC will be sent to the ECU immediately after the slow init sequence is complete.
 
 ## Specific examples (part numbers and pinouts)
 
@@ -158,3 +158,32 @@ This section is intended to be a list of ECUs that speak the same protocols as s
         * 15: +12V (orange w/ blue tracer)
     * https://blackbox-solutions.com/help/SM015.html
     * https://www.alfaowner.com/attachments/trw-60625181-airbag-ecu-reset-pdf.940268/
+
+### Bosch immobilizer
+
+The Bosch VIM### series of security/immobilizer systems was supplied to Ferrari, Porsche, Ford, and some other manufacturers. It was used on the Porsche 993 as well as the Ford Explorer in certain markets. A partial pinout is available [here](https://www.ezimmoblock.com/pinouts) with the following information for the leftmost connector on the 993 variant of this module:
+
+  | Pin | Assignment    |
+  |-----|---------------|
+  | 1   | LED           |
+  | 2   |               |
+  | 3   | Lock          |
+  | 4   | Ground        |
+  | 5   | Warning lamp  |
+  | 6   | Ignition terminal 15 |
+  | 7   | Buzzer contact |
+  | 8   | +12V (terminal 30) |
+  | 9   | W data line   |
+  | 10  |               |
+  | 11  | K data line   |
+  | 12  |               |
+  | 13  |               |
+  | 14  | Unlock        |
+  | 15  |               |
+  | 16  | Starter relay |
+
+Ford Explorer variant (for MY1996) has part number F6RF-14B207-AA.
+
+### Diavia climate control (F355)
+
+This may have also been used on VW products around the same time, e.g. [SEAT Cordoba](https://www.ekodily.cz/e-shop/784089-cz-seat-cordoba-i-6k-19-tdi-afnasv-manual-0-5-8100000000-110-5-ridici-jednotka-klimatizace-462001000/)
