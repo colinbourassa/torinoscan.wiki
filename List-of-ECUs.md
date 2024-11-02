@@ -20,7 +20,7 @@
 | BMOT0034 | BMOT0090 | Bosch Motronic         | 550   | KWP-71   | 9600  | 0x10 (right bank)<br/>0x14 (left bank) | 55 00 81          |
 | n/a      | BMOT0098 | Bosch Motronic         | 360 (2003) | KWP2000 | 10400 |     | 55 EF 8F          |
 | BMOT0030<br/>BMOT0046 | BMOT0100 | Bosch Motronic 5.2 | 456M | KWP-71 | 9600 | 0x10 (right bank)<br/>0x14 (left bank) | 55 00 81          |
-| n/a      | BMOT0119 | Bosch Motronic 5.2     | 456GT | KWP-71   | 9600  |         | 55 4C 83 04 13 3B (Given in SD2 config file, but likely incorrect because it is identical to the keyword string given by TRW airbag ECU. A string of 55 00 81 is more likely.) |
+| n/a      | BMOT0119 | Bosch Motronic 5.2     | 456GT | KWP-71   | 9600  |         | 55 4C 83 04 13 3B (Same as TRW airbag ECU -- why?) |
 | BMOT0010 | BMOT0121 | Bosch Motronic 2.7     | 456GT | KWP-71   | 4800  |         | 55 46 83 02 92 32 (EUR)<br/>55 46 83 01 92 B3 (USA) |
 | n/a      | BMOT0133 | Bosch Motronic         | Enzo  | KWP2000  |       |         | 55 EF 8F          |
 | BMOT0024 | BMOT0145 | Bosch Motronic 5.2     | F355  | KWP-71   | 9600  | 0x10    | 55 00 81          |
