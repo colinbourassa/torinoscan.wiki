@@ -12,8 +12,8 @@
 | n/a      | BALI0140 | Valeo clutch           | Enzo  | CAN      |       |         | 55 98 07 01 01 76 |
 | n/a      | BANT0062 | Bosch security         | 360   |          |       |         |                   |
 | n/a      | BANT0078 | Bosch security         | 575   |          |       |         |                   |
-| BANT0026 | BANT0086 | Bosch security         | 355<br/>456<br/>550 | | 9600  |    | 55 0E 07 01 15 80 |
-| BANT0026 | BANT0120 | Bosch security         | 456M  | (same as BANT0086) |  | 0x94 | 55 0E 07 01 15 80 |
+| BANT0026 | BANT0086 | Bosch security         | 355<br/>456<br/>550 | Bosch Alarm protocol | 9600  |    | 55 0E 07 01 15 80 |
+| BANT0026 | BANT0120 | Bosch security         | 456M  | Bosch Alarm protocol |  | 0x94 | 55 0E 07 01 15 80 |
 | n/a      | BIMM0131 | Bosch immobilizer      | Enzo  | FIAT9141 | 4800  |         | 55 7F 86 01 97 F2 |
 | n/a      | BMOT0057 | Bosch Motronic 7.3     | 360   | KWP2000  | 10400 |         | 55 EF 8F          |
 | n/a      | BMOT0081 | Bosch Motronic         | 575   | KWP2000  | 10400 |         | 55 EF 8F          |
