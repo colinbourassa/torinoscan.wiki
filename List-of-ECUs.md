@@ -76,7 +76,7 @@
 | n/a      | MCAM0058 | Marelli gearbox        | 360   |          |      |         | 55 52 83 01 15 40<br/>55 86 7C 01 98 31<br/>55 13 07 02 01 F2 |
 | n/a      | MCAM0080 | Marelli gearbox        | 575   |          |      |         | 55 13 07 01 80 70<br/>55 13 07 01 83 73 |
 | n/a      | MCAM0134 | Marelli gearbox        | Enzo  | KWP2000  |      |         | 55 13 07 01 80 70 |
-| MCAM0037 | MCAM0151 | Marelli gearbox        | F355  | FIAT 1AF | 9600 |         | 55 52 83 01 15 40 |
+| MCAM0037 | MCAM0151 | Marelli gearbox        | F355  | FIAT 1AF | 9600 |    0x02 | 55 52 83 01 15 40 |
 | n/a      | MCAM0158 | Marelli gearbox        | 360   |          |      |         | 55 52 83 01 15 40<br/>55 86 7C 01 98 31<br/>55 13 07 02 01 F2 |
 | n/a      | MCAM0168 | Marelli gearbox        | 360CS |          |      |         | 55 13 07 01 80 70 |
 | n/a      | MCAM0228 | Gearbox                | 575SA |          |      |         | 55 13 07 01 80 70<br/>55 13 07 01 83 73 |
