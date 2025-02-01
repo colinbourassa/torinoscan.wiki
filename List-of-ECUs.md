@@ -13,7 +13,7 @@
 | n/a      | BANT0062 | Bosch security         | 360   |          |       |         |                   |
 | n/a      | BANT0078 | Bosch security         | 575   |          |       |         |                   |
 | BANT0026 | BANT0086 | Bosch security         | 355<br/>456<br/>550 | Bosch Alarm protocol | 9600  |    | 55 0E 07 01 15 80 |
-| BANT0026 | BANT0120 | Bosch security         | 456M  | Bosch Alarm protocol |  | 0x94 | 55 0E 07 01 15 80 |
+| BANT0026 | BANT0120 | Bosch security         | 456M  | Bosch Alarm protocol | 9600 | 0x94 | 55 0E 07 01 15 80 |
 | n/a      | BIMM0131 | Bosch immobilizer      | Enzo  | FIAT9141 | 4800  |         | 55 7F 86 01 97 F2 |
 | n/a      | BMOT0057 | Bosch Motronic 7.3     | 360   | KWP2000  | 10400 |         | 55 EF 8F          |
 | n/a      | BMOT0081 | Bosch Motronic         | 575   | KWP2000  | 10400 |         | 55 EF 8F          |
@@ -32,35 +32,35 @@
 | n/a      | BPRE0069 | Beru TPMS              | 575   |         | 200 / 10400 |    | 55 4F 83 01 15 3D<br/>55 4F 83 02 15 3E |
 | n/a      | BPRE0138 | Beru TPMS              | Enzo  |          | 200 / 10400 |         | 55 4F 83 01 15 3D |
 | BSED0038 | n/a      | Seats                  | 456M  |          |      |         | 55 91 07<br/>55 91 07 03 16 86 |
-| n/a      | BSED0071 | Bitron seat control    | 575   |          |      |         | 55 91 07 01 19 07 |
-| n/a      | BSED0114 | Bitron seat control    | 456M  |          |      |         | 55 91 07 D8 EE 00 |
-| n/a      | BSOS0052 | Boge suspension        | 360   |          |      |         | 55 97 07 01 98 8C |
+| n/a      | BSED0071 | Bitron seat control    | 575   |          | 9600 |         | 55 91 07 01 19 07 |
+| n/a      | BSED0114 | Bitron seat control    | 456M  |          | 9600 |         | 55 91 07 D8 EE 00 |
+| n/a      | BSOS0052 | Boge suspension        | 360   |          | 9600 |         | 55 97 07 01 98 8C |
 | n/a      | BSOS0066 | Skyhook suspension     | 575   |          |      |         | 55 92 07 01 19 08 |
-| BSOS0031 | BSOS0088 | Bilstein suspension    | 550   | (same as BSOS0144) | | | 55 49 83 01 15 37 |
-| BSOS0007 | BSOS0108 | Bilstein suspension    | 456GT | (same as BSOS0144) | | | 55 49 83 01 92 34 |
-| BSOS0045 | BSOS0109 | Bilstein suspension    | 456M  | (same as BSOS0144) | | | 55 92 07 02 16 86 (GTA)<br/>55 92 07 01 16 85 (GT)|
+| BSOS0031 | BSOS0088 | Bilstein suspension    | 550   | (same as BSOS0144) | 9600 | | 55 49 83 01 15 37 |
+| BSOS0007 | BSOS0108 | Bilstein suspension    | 456GT | (same as BSOS0144) | 9600 | | 55 49 83 01 92 34 |
+| BSOS0045 | BSOS0109 | Bilstein suspension    | 456M  | (same as BSOS0144) | 9600 | | 55 92 07 02 16 86 (GTA)<br/>55 92 07 01 16 85 (GT)|
 | n/a      | BSOS0135 | Skyhook suspension     | Enzo  | KWP2000  | 10400 | | 55 92 07 01 01 70 |
-| BSOS0017 | BSOS0143 | Bilstein suspension    | F50   | (same as BSOS0144) | | | 55 49 83 8A 13 3E |
+| BSOS0017 | BSOS0143 | Bilstein suspension    | F50   | (same as BSOS0144) | 9600 | | 55 49 83 8A 13 3E |
 | BSOS0014 | BSOS0144 | Bilstein suspension    | F355  | 5-byte messages, e.g. `0A 00 00 00 0A` | 9600 | | 55 49 83 83 13 37 |
 | n/a      | BSOS0191 | Skyhook suspension     | 575 (2004) |     |      |         | 55 92 07 02 83 73 |
 | n/a      | CCAP0068 | Convertible top        | 360   |          |      |         | E9 89             |
 | n/a      | DCAP0231 | Convertible top        | 575 SA |         |      |         | 55 D0 83 02 04 AE |
 | n/a      | DCON0054 | Diavia climate control | 360   |          |      |         | 55 4A 83 01 98 3B |
 | n/a      | DCON0076 | Diavia climate control | 575   |          |      |         | 55 4A 83 01 19 BC |
-| DCON0025 | DCON0085 | Diavia climate control | 550   | (same as DCON0161) Ack/empty msg seems to be the single byte 0x6D | | 0x08 | 55 4A 83 01 15 38 |
-| DCON0042 | DCON0106 | Diavia climate control | 456M  | (same as DCON0161) | | | 55 4A 83 02 16 3A |
-| DCON0008<br/>DCON0023 | DCON0110 | Diavia climate control | 456GT | (same as DCON0161) | | | 55 4A 83 86 92 BA |
-| n/a      | DCON0116 | Diavia climate control | 550 (1999) | (same as DCON0161) | | | 55 4A 83 02 98 BC |
-| n/a      | DCON0117 | Diavia climate control | 456 (2000) | (same as DCON0161) | | | 55 4A 83 83 98 3D |
+| DCON0025 | DCON0085 | Diavia climate control | 550   | (same as DCON0161) Ack/empty msg seems to be the single byte 0x6D | 9600 | 0x08 | 55 4A 83 01 15 38 |
+| DCON0042 | DCON0106 | Diavia climate control | 456M  | (same as DCON0161) | 9600 | | 55 4A 83 02 16 3A |
+| DCON0008<br/>DCON0023 | DCON0110 | Diavia climate control | 456GT | (same as DCON0161) | 9600 | | 55 4A 83 86 92 BA |
+| n/a      | DCON0116 | Diavia climate control | 550 (1999) | (same as DCON0161) | 9600 | | 55 4A 83 02 98 BC |
+| n/a      | DCON0117 | Diavia climate control | 456 (2000) | (same as DCON0161) | 9600 | | 55 4A 83 83 98 3D |
 | n/a      | DCON0132 | Diavia climate control | Enzo  |          |      |         | 55 4A 83 01 01 A4 |
-| DCON0013 | DCON0161 | Diavia climate control | F355  | (same as DCON0008) | | 0x08 | 55 4A 83 04 13 B9 |
+| DCON0013 | DCON0161 | Diavia climate control | F355  | (same as DCON0008) | 9600 | 0x08 | 55 4A 83 04 13 B9 |
 | n/a      | DCRU0050 | Marelli dashboard      | 360   |          |      |         | 55 CD 83 01 98 3E |
 | n/a      | DCRU0074 | Marelli dashboard      | 575   |          |      |         | 55 CD 83 01 98 3E |
-| DCRU0018 | DCRU0154 | Digitek dashboard      | F50   | (same as DMUL0097) | | 0x85 | 55 CD 83 08 13 40 |
+| DCRU0018 | DCRU0154 | Digitek dashboard      | F50   | (same as DMUL0097) | 9600 | 0x85 | 55 CD 83 08 13 40 |
 | n/a      | DCRU0188 | Dashboard              | 360CS |          |      |         | 55 CD 83 04 83 2C |
 | n/a      | DCRU0215 | Marelli dashboard      | 575 Evo 2 |      |      |         | 55 CD 83 01 98 3E<br/>55 CD 83 02 04 AB |
 | n/a      | DCRU0227 | Dashboard              | 575SA |          | 9600 |         | 55 CD 83 02 04 AB |
-| DMOS0033 | DMOS0103 | Digitek security       | 456GT | (same as DMUL0097) | |    | 55 8F 07 01 15 01 |
+| DMOS0033 | DMOS0103 | Digitek security       | 456GT | (same as DMUL0097) | 9600 |    | 55 8F 07 01 15 01 |
 | DMOS0047 | DMOS0105 | Digitek security       | 456M  | (same as DRUN0102) | |    | 55 15 07 01 16 08 |
 | DMUL0035 | DMUL0091 | Digitek MFD            | 550   | (same as DMUL0097) | |    | 55 58 83 01 15 46 |
 | DMUL0049<br/>DMUL0069 | DMUL0092 | Digitek MFD | 550 (1999/2000) | | |  |        | 55 58 83 01 98 49 |
