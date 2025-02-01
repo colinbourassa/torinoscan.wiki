@@ -79,13 +79,13 @@
 | MCAM0037 | MCAM0151 | Marelli gearbox        | F355  | FIAT 1AF | 9600 |    0x02 | 55 52 83 01 15 40 |
 | n/a      | MCAM0158 | Marelli gearbox        | 360   |          |      |         | 55 52 83 01 15 40<br/>55 86 7C 01 98 31<br/>55 13 07 02 01 F2 |
 | n/a      | MCAM0168 | Marelli gearbox        | 360CS |          |      |         | 55 13 07 01 80 70 |
-| n/a      | MCAM0228 | Gearbox                | 575SA |          |      |         | 55 13 07 01 80 70<br/>55 13 07 01 83 73 |
+| n/a      | MCAM0228 | Gearbox                | 575SA | KWP2000  | 10400 |         | 55 13 07 01 80 70<br/>55 13 07 01 83 73 |
 | PCAP0019 | PCAP0095 | Power-Packer DUC1314-11-99 convertible top | F355  |  | 9600 | (No init sequence) | 55 D0 83 01 94 3D |
 | n/a      | SALZ0053 | Window lift            | 360   |          |      |         | 55 D6 83 01 15 C4 |
 | n/a      | SALZ0079 | Window lift            | 575   |          |      |         | 55 D6 83 01 15 C4 |
 | SALZ0022 | SALZ0084 | Window lift            | 550   | FIAT 1AF | 4800 |    | 55 D6 83 01 15 C4 (EUR)<br/>55 D6 83 02 15 C5 (USA) |
 | SALZ0044 | SALZ0107 | Window lift            | 456M  | FIAT 1AF | 4800 |    | 55 D6 83 01 15 C4 (EUR)<br/>55 D6 83 02 15 C5 (USA) |
-| n/a      | SECR0232 | Electrochromic glass   | 575SA |          |      |         | 55 D0 83 14 AD |
+| n/a      | SECR0232 | Electrochromic glass   | 575SA | KWP2000  | 10400 |        | 55 D0 83 14 AD |
 | n/a      | TAIR0051 | TRW airbag             | 360   |          |      |         | 55 16 07 01 98 0B |
 | n/a      | TAIR0072 | TRW airbag             | 575   |          |      |         | 55 AB 86 01 01 08<br/>55 AB 86 02 01 89 |
 |          | TAIR0083 | Becker airbag          | F355<br/>456 | FIAT-9141 | 1200 | | 55 4C 83 04 13 3B<br/>55 4C 83 85 13 BC |
