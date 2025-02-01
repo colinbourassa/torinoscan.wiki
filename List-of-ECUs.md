@@ -105,6 +105,13 @@ Note that any references to commands 0x11, 0x12, and 0x13 in this section are ac
 * Except in the cases of protocols that need a constant block exchange to stay alive (KWP-71, FIAT-9141), the `.ecu` modules don't do much beyond forwarding messages from the PC to the ECU and vice versa, removing or adding the win32 SW protocol packet header info as appropriate.
 * According to [this FChat thread](https://www.ferrarichat.com/forum/threads/view-and-edit-motronic-maps.269676/page-2), the processor for the Motronic 5.2 (355/456/550) ECUs is an Intel MCS-96 (87C196KN). However, there is probably no publicly available copy of the code that resides in the processor's internal ROM.
 
+### BSOS0088
+* Five-byte messages with the command byte in position 0. The last byte is an XOR of the preceding four bytes.
+* `0A 00 00 00 0A` seems to be an ACK/NOP.
+* Command `01` seems to be a memory read request.
+* Command `11` seems to request stored fault codes.
+* Command `06` is sent just after initialization, possibly to request ECU HW/SW identification.
+
 ### BABS0096, BABS0118, BABS0142 (Bosch ABS)
 * Slow init and receipt of keyword bytes using L-line. Acknowledgement of keyword bytes and all other communication using K-line.
 * Cmd 0x13 seems to work like the KWP71 ECUs for the most part, with the exception that the PC can send a message with the embedded command 0x02 (write RAM?) and just an index number as opposed to the data to write. The actual data is contained in one of seven hardcoded buffers in the `.ecu` module on the Tester.
