@@ -7,11 +7,11 @@
 | n/a      | BABS0077 | Bosch ABS/ASR          | 575   | KWP-71   | 9600  |         | 55 10 07 01 19 85 |
 | BABS0028 | BABS0096 | Bosch ABS/ASR          | 550   | KWP-71   | 9600  | 0x20    | 55 54 83 01 15 C2 |
 | BABS0039 | BABS0118 | Bosch ABS              | 456M  | KWP-71   | 9600  | 0x20    | 55 54 83 01 15 C2 |
-| n/a      | BABS0136 | Bosch ABS              | Enzo  |          | 9600  |         | 55 10 07 01 19 86 |
+| n/a      | BABS0136 | Bosch ABS              | Enzo  | KWP-71   | 9600  |         | 55 10 07 01 19 86 |
 | BABS0036 | BABS0142 | Bosch ABS              | F355  | KWP-71   | 9600  |         | 55 10 07 01 15 02 |
 | n/a      | BALI0140 | Valeo clutch           | Enzo  | CAN      |       |         | 55 98 07 01 01 76 |
-| n/a      | BANT0062 | Bosch security         | 360   |          |       |         |                   |
-| n/a      | BANT0078 | Bosch security         | 575   |          |       |         |                   |
+| n/a      | BANT0062 | Bosch security         | 360   |          |       | (n/a)   |                   |
+| n/a      | BANT0078 | Bosch security         | 575   |          |       | (n/a)   |                   |
 | BANT0026 | BANT0086 | Bosch security         | 355<br/>456<br/>550 | Bosch Alarm protocol | 9600  |    | 55 0E 07 01 15 80 |
 | BANT0026 | BANT0120 | Bosch security         | 456M  | Bosch Alarm protocol | 9600 | 0x94 | 55 0E 07 01 15 80 |
 | n/a      | BIMM0131 | Bosch immobilizer      | Enzo  | FIAT9141 | 4800  |         | 55 7F 86 01 97 F2 |
@@ -29,8 +29,8 @@
 | BMOT0011 | BMOT0162 | Bosch Motronic         | 348<br/>Mondial | KWP-71 | 9600 | | 55 46 83 01 13 32 |
 | BMOT0004 | BMOT0163 | Bosch Motronic 2.7     | 348<br/>Mondial | KWP-71 | 4800 | | 55 46 83 01 89 A8 (Mondial noncat.)<br/>55 46 83 83 89 2A (Mondial cat.)<br/>55 46 83 04 89 AB (348 noncat.)<br/>55 46 83 85 89 2C (348 cat.) |
 | BMOT0001 | BMOT0164 | Bosch Motronic         | 512TR | KWP-71  | 4800   | 0x10    | 55 46 83 02 10 B0 (EUR)<br/>55 46 83 02 10 2F (USA)<br/>55 46 83 01 10 2F (USA?) |
-| n/a      | BPRE0069 | Beru TPMS              | 575   |         | 200 / 10400 |    | 55 4F 83 01 15 3D<br/>55 4F 83 02 15 3E |
-| n/a      | BPRE0138 | Beru TPMS              | Enzo  |          | 200 / 10400 |         | 55 4F 83 01 15 3D |
+| n/a      | BPRE0069 | Beru TPMS              | 575   | KWP2000? | 200 / 10400 | 0xF0 | 55 4F 83 01 15 3D<br/>55 4F 83 02 15 3E |
+| n/a      | BPRE0138 | Beru TPMS              | Enzo  | KWP2000? | 200 / 10400 | 0xF0 | 55 4F 83 01 15 3D |
 | BSED0038 | n/a      | Seats                  | 456M  |          |      |         | 55 91 07<br/>55 91 07 03 16 86 |
 | n/a      | BSED0071 | Bitron seat control    | 575   |          | 9600 |         | 55 91 07 01 19 07 |
 | n/a      | BSED0114 | Bitron seat control    | 456M  |          | 9600 |         | 55 91 07 D8 EE 00 |
@@ -105,13 +105,6 @@ Note that any references to commands 0x11, 0x12, and 0x13 in this section are ac
 * Except in the cases of protocols that need a constant block exchange to stay alive (KWP-71, FIAT-9141), the `.ecu` modules don't do much beyond forwarding messages from the PC to the ECU and vice versa, removing or adding the win32 SW protocol packet header info as appropriate.
 * According to [this FChat thread](https://www.ferrarichat.com/forum/threads/view-and-edit-motronic-maps.269676/page-2), the processor for the Motronic 5.2 (355/456/550) ECUs is an Intel MCS-96 (87C196KN). However, there is probably no publicly available copy of the code that resides in the processor's internal ROM.
 
-### BSOS0088
-* Five-byte messages with the command byte in position 0. The last byte is an XOR of the preceding four bytes.
-* `0A 00 00 00 0A` seems to be an ACK/NOP.
-* Command `01` seems to be a memory read request.
-* Command `11` seems to request stored fault codes.
-* Command `06` is sent just after initialization, possibly to request ECU HW/SW identification.
-
 ### BABS0096, BABS0118, BABS0142 (Bosch ABS)
 * Slow init and receipt of keyword bytes using L-line. Acknowledgement of keyword bytes and all other communication using K-line.
 * Cmd 0x13 seems to work like the KWP71 ECUs for the most part, with the exception that the PC can send a message with the embedded command 0x02 (write RAM?) and just an index number as opposed to the data to write. The actual data is contained in one of seven hardcoded buffers in the `.ecu` module on the Tester.
@@ -121,6 +114,16 @@ Note that any references to commands 0x11, 0x12, and 0x13 in this section are ac
 ### BANT0086 (Bosch security)
 * No slow init. 9600bps communication immediately available w/ K-line.
 * PC commands 0x11 and 0x12 just zero the payload portion of the buffer used to communicate back to the PC -- this means the expected ISO keyword bytes are just: `00 00 00 00 00 00`. Only command 0x13 does anything interesting; it behaves the same as 0x13 for other ECUs, where the payload is used as a message to the ECU.
+
+### BPRE0069, BPRE0138
+* Appears to be using KWP2000 messages (e.g. `81 A2 F1 81 95` or `81 A2 F1 10 24`)
+
+### BSOS0088
+* Five-byte messages with the command byte in position 0. The last byte is an XOR of the preceding four bytes.
+* `0A 00 00 00 0A` seems to be an ACK/NOP.
+* Command `01` seems to be a memory read request.
+* Command `11` seems to request stored fault codes.
+* Command `06` is sent just after initialization, possibly to request ECU HW/SW identification.
 
 ### PCAP0095 (Power-Packer convertible top ECU for F355)
 * No slow init. Bytes returned in the response to cmd 0x12 will be from uninitialized memory.
