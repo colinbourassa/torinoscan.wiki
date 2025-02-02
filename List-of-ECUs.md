@@ -81,8 +81,8 @@
 | n/a      | MCAM0168 | Marelli gearbox        | 360CS |          |      |         | 55 13 07 01 80 70 |
 | n/a      | MCAM0228 | Gearbox                | 575SA | KWP2000  | 10400 |         | 55 13 07 01 80 70<br/>55 13 07 01 83 73 |
 | PCAP0019 | PCAP0095 | Power-Packer DUC1314-11-99 convertible top | F355  |  | 9600 | (No init sequence) | 55 D0 83 01 94 3D |
-| n/a      | SALZ0053 | Window lift            | 360   |          |      |         | 55 D6 83 01 15 C4 |
-| n/a      | SALZ0079 | Window lift            | 575   |          |      |         | 55 D6 83 01 15 C4 |
+| n/a      | SALZ0053 | Window lift            | 360   | FIAT 1AF | 4800 |         | 55 D6 83 01 15 C4 |
+| n/a      | SALZ0079 | Window lift            | 575   | FIAT 1AF | 4800 |         | 55 D6 83 01 15 C4 |
 | SALZ0022 | SALZ0084 | Window lift            | 550   | FIAT 1AF | 4800 |    | 55 D6 83 01 15 C4 (EUR)<br/>55 D6 83 02 15 C5 (USA) |
 | SALZ0044 | SALZ0107 | Window lift            | 456M  | FIAT 1AF | 4800 |    | 55 D6 83 01 15 C4 (EUR)<br/>55 D6 83 02 15 C5 (USA) |
 | n/a      | SECR0232 | Electrochromic glass   | 575SA | KWP2000  | 10400 |        | 55 D0 83 14 AD |
